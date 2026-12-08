@@ -14,7 +14,7 @@ Users can enter customer names and feedback, analyze sentiment automatically, vi
 
 ## 🏗️ Project Architecture
 
-![Customer Feedback Analysis Architecture](architecture/customer-feedback-analysis-architecture.png)
+![Customer Feedback Analysis Architecture](customer-feedback-analysis-architecture.png)
 
 ### Workflow
 
