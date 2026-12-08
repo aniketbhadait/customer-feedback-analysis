@@ -1,99 +1,227 @@
 # ⭐ Customer Feedback Analysis
 
-A Python web application built with **Gradio** that analyzes customer feedback using **VADER Sentiment Analysis**. It classifies feedback as positive, negative, or neutral and displays the results in a table and chart.
+### Analyze Customer Sentiment • Visualize Satisfaction • Generate Reports
 
-## Features
+A Python-based web application that analyzes customer feedback using **VADER Sentiment Analysis** and **Gradio**. The application evaluates customer reviews, identifies sentiment as Positive, Negative, or Neutral, visualizes customer satisfaction through interactive charts, and generates downloadable CSV reports.
 
-- Enter customer name and written feedback
-- Analyze sentiment using VADER
-- Classify feedback as Happy, Unhappy, or Neutral
-- View all feedback records in a table
-- Visualize customer sentiment in a bar chart
-- Download all feedback records as a CSV report
-- Track the total number of analyzed customers
+---
 
-## Tech Stack
+## 📌 Project Overview
 
-- Python
-- Gradio
-- Pandas
-- Matplotlib
-- VADER Sentiment
+Understanding customer feedback is essential for improving products and services. This project provides a simple web-based solution to analyze customer opinions and understand their satisfaction levels.
 
-## Project Structure
+Users can enter customer names and feedback, analyze sentiment automatically, view feedback history, visualize sentiment distribution, and download reports.
+
+## 🏗️ Project Architecture
+
+![Customer Feedback Analysis Architecture](architecture/customer-feedback-analysis-architecture.png)
+
+### Workflow
+
+1. **User Input:** Enter customer name and feedback.
+2. **Sentiment Analysis:** VADER analyzes the feedback and calculates a compound sentiment score.
+3. **Data Processing:** Python and Pandas process and store feedback records.
+4. **Visualization:** Matplotlib generates a customer satisfaction chart.
+5. **Output:** Display feedback history, sentiment results, and total customer count.
+6. **Report Generation:** Export all feedback records into a downloadable CSV file.
+7. **Web Interface:** Gradio provides an interactive interface.
+
+---
+
+## ✨ Features
+
+- 👤 Enter customer name and feedback.
+- 🧠 Automatic sentiment analysis using VADER.
+- 😊 Identify positive customer feedback.
+- 😐 Identify neutral customer feedback.
+- 😡 Identify negative customer feedback.
+- 📋 Maintain customer feedback history during the session.
+- 📊 Visualize customer satisfaction using bar charts.
+- 📥 Download customer feedback reports in CSV format.
+- 🔢 Display total analyzed customer count.
+- 🌐 Interactive web interface using Gradio.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| Gradio | Web interface |
+| VADER Sentiment | Sentiment analysis |
+| Pandas | Data processing |
+| Matplotlib | Data visualization |
+| CSV | Report generation |
+
+---
+
+## 📂 Project Structure
 
 ```text
 customer-feedback-analysis/
+│
 ├── app.py
+│
 ├── requirements.txt
+│
 ├── README.md
-└── .gitignore
+│
+├── .gitignore
+│
+└── architecture/
+    └── customer-feedback-analysis-architecture.png
 ```
 
-## Run Locally
+---
 
-### 1. Clone the repository
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project on your local machine.
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/customer-feedback-analysis.git
+git clone https://github.com/vikasjagtap9696/customer-feedback-analysis.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd customer-feedback-analysis
 ```
 
-### 2. Create and activate a virtual environment
+### 3. Create a Virtual Environment
 
-**Windows:**
 ```bash
 python -m venv venv
-venv\\Scripts\\activate
+```
+
+### 4. Activate Virtual Environment
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
 ```
 
 **Linux / macOS:**
+
 ```bash
-python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 5. Install Required Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Start the application
+### 6. Run the Application
 
 ```bash
 python app.py
 ```
 
-Gradio will display a local URL in the terminal. Open it in your browser.
+### 7. Access the Application
 
-> The application uses `demo.launch(share=True)`, which also requests a temporary public Gradio share link. Remove `share=True` if you only want local access.
+After running the application, Gradio will provide a local URL.
 
-## How Sentiment Classification Works
+Open the URL in your web browser to access the Customer Feedback Analysis application.
 
-The VADER analyzer returns a compound sentiment score between -1 and +1.
+The application also uses `share=True` to generate a temporary public Gradio sharing link.
 
-| Compound score | Classification |
-|---|---|
-| 0.05 and above | Positive / Happy |
-| -0.05 and below | Negative / Unhappy |
-| Between -0.05 and 0.05 | Neutral |
+---
 
-## Upload to GitHub
+## 🧠 How Sentiment Analysis Works
 
-Create a new empty GitHub repository, then run:
+This project uses **VADER (Valence Aware Dictionary and sEntiment Reasoner)** to analyze customer feedback.
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: Customer Feedback Analysis"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/customer-feedback-analysis.git
-git push -u origin main
+VADER generates a compound sentiment score ranging from **-1 to +1**.
+
+### Sentiment Classification
+
+| Compound Score | Sentiment | Result |
+|---|---|---|
+| 0.05 to +1.00 | Positive | 😊 Happy |
+| -0.05 to +0.05 | Neutral | 😐 Neutral |
+| -1.00 to -0.05 | Negative | 😡 Unhappy |
+
+### Example
+
+| Customer | Feedback | Sentiment |
+|---|---|---|
+| Rahul | Excellent service! | 😊 Happy |
+| Amit | The service was okay. | 😐 Neutral |
+| Priya | Very bad experience. | 😡 Unhappy |
+
+*Note: The exact sentiment score depends on the text analyzed by VADER.*
+
+---
+
+## 📊 Application Output
+
+The application provides:
+
+- Customer feedback records in a DataFrame.
+- Sentiment classification for each customer.
+- Customer satisfaction bar chart.
+- Downloadable CSV report.
+- Total number of analyzed customers.
+
+---
+
+## 📄 Requirements
+
+The project requires the following Python libraries:
+
+```text
+gradio
+pandas
+matplotlib
+vaderSentiment
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username.
+Install all dependencies using:
 
-## Note
+```bash
+pip install -r requirements.txt
+```
 
-Feedback history is held in Gradio session state while the app session is active. This starter project does not use a database, so records are not permanently stored after the session ends.
+---
+
+## 🚀 Future Enhancements
+
+- Integrate MySQL or PostgreSQL for permanent feedback storage.
+- Add customer feedback analytics dashboard.
+- Generate PDF reports.
+- Add authentication and user management.
+- Deploy the application on AWS.
+- Add advanced sentiment analytics and filtering.
+
+---
+
+## ⚠️ Limitations
+
+- Feedback history is maintained using Gradio session state.
+- Customer records are not permanently stored in a database.
+- CSV reports can be downloaded for external storage.
+- VADER is primarily designed for English-language sentiment analysis and may not interpret every context, sarcasm, or complex expression correctly.
+
+---
+
+## 👨‍💻 Author
+
+**Aniket Bhadait**
+
+B.Sc. Computer Science | AWS & DevOps Enthusiast
+
+- GitHub: https://github.com/aniketbhadait/
+
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
+
+**Thank you for visiting my project!** 🚀
